@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Literal
 
 from ebd_toolchain.discovery import EbdIndex, EbdIndexEntry, PruefiToKeys
-from ebd_toolchain.main import _main, _pruefi_to_keys
+from ebd_toolchain.main import _main, _pruefi_to_key, _pruefi_to_keys
 
 
 def _entry(ebd_code: str, pruefis: list[str]) -> EbdIndexEntry:
@@ -33,6 +33,14 @@ def test_all_ebds_of_a_pruefidentifikator_are_listed() -> None:
 def test_an_ebd_is_listed_once_per_pruefidentifikator() -> None:
     index = EbdIndex([_entry("E_0622", ["55003", "55003"])])
     assert _pruefi_to_keys(index) == {"55003": ["E_0622"]}
+
+
+def test_single_lookup_keeps_the_lowest_ebd_code_and_the_order() -> None:
+    """pruefi_to_key.json must not change for existing consumers: one EBD per Prüfidentifikator, the lowest code"""
+    index = EbdIndex([_entry("E_0624", ["55003"]), _entry("E_0622", ["55003", "55001"]), _entry("E_0623", ["55003"])])
+    single = _pruefi_to_key(_pruefi_to_keys(index))
+    assert single == {"55001": "E_0622", "55003": "E_0622"}
+    assert list(single) == ["55001", "55003"]
 
 
 def test_main_writes_both_lookups(patched_scraping: Path) -> None:

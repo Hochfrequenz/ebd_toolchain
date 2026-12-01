@@ -140,6 +140,11 @@ def _pruefi_to_keys(index: EbdIndex) -> dict[str, list[str]]:
     return {pruefi: sorted(ebd_codes) for pruefi, ebd_codes in sorted(ebd_codes_by_pruefi.items())}
 
 
+def _pruefi_to_key(pruefi_to_keys: dict[str, list[str]]) -> dict[str, str]:
+    """Prüfidentifikator -> the lowest code of the EBDs that use it (the lists of ``_pruefi_to_keys`` are sorted)"""
+    return {pruefi: ebd_codes[0] for pruefi, ebd_codes in pruefi_to_keys.items()}
+
+
 def _outcomes_schema_text() -> str:
     """the JSON Schema of the ``<ebd_code>.outcomes.json`` files (content of ``ebd_outcomes.schema.json``)"""
     return json.dumps(EbdOutcomes.model_json_schema(mode="serialization"), indent=2, sort_keys=True)
@@ -531,10 +536,7 @@ def _main(input_path: Path, output_path: Path, export_types: list[Literal["puml"
             )
         _write_json_text(output_path / "pruefi_to_keys.json", PruefiToKeys(pruefi_to_keys).model_dump_json(indent=2))
         _write_json_text(
-            output_path / "pruefi_to_key.json",
-            PruefiToKey({pruefi: ebd_codes[0] for pruefi, ebd_codes in pruefi_to_keys.items()}).model_dump_json(
-                indent=2
-            ),
+            output_path / "pruefi_to_key.json", PruefiToKey(_pruefi_to_key(pruefi_to_keys)).model_dump_json(indent=2)
         )
         # ebd.schema.json: the JSON Schema of the <ebd_code>.json files, so consumers can reason over them.
         schema_text = json.dumps(EbdTable.model_json_schema(), indent=2, sort_keys=True)
