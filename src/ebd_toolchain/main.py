@@ -2,7 +2,7 @@
 A small click-based script to extract all EBDs from a given .docx file (available at edi-energy.de).
 For each EBD it writes (depending on the chosen export types) ``<EBD>.json``, ``.dot``, ``.svg`` and ``.puml``.
 With ``json`` it additionally writes ``<EBD>.outcomes.json`` (only for EBDs with a table) and the discovery files
-``index.json``, ``pruefi_to_key.json``, ``ebd.schema.json``, ``ebd_outcomes.schema.json`` and
+``index.json``, ``pruefi_to_key.json``, ``pruefi_to_keys.json``, ``ebd.schema.json``, ``ebd_outcomes.schema.json`` and
 ``export_report.json`` (+ ``export_report.schema.json``), which lists the EBDs/files that are missing and why.
 """
 
@@ -66,6 +66,7 @@ from ebd_toolchain.discovery import (
     EbdIndex,
     EbdIndexEntry,
     PruefiToKey,
+    PruefiToKeys,
 )
 
 _logger = logging.getLogger(__name__)
@@ -128,6 +129,15 @@ def _dump_puml(puml_path: Path, ebd_graph: EbdGraph) -> None:
 def _dump_outcomes(outcomes_path: Path, ebd_graph: EbdGraph) -> None:
     """write which steps a result code implies (see rebdhuhn's ``explain_outcomes``) as JSON"""
     _write_json_text(outcomes_path, explain_outcomes(ebd_graph).model_dump_json(indent=2))
+
+
+def _pruefi_to_keys(index: EbdIndex) -> dict[str, list[str]]:
+    """Prüfidentifikator -> the codes of all EBDs that use it; sorted by Prüfidentifikator, the codes sorted, too"""
+    ebd_codes_by_pruefi: dict[str, set[str]] = {}
+    for entry in index.root:
+        for pruefi in entry.pruefidentifikatoren:
+            ebd_codes_by_pruefi.setdefault(pruefi, set()).add(entry.ebd_code)
+    return {pruefi: sorted(ebd_codes) for pruefi, ebd_codes in sorted(ebd_codes_by_pruefi.items())}
 
 
 def _outcomes_schema_text() -> str:
@@ -367,7 +377,7 @@ def _main(input_path: Path, output_path: Path, export_types: list[Literal["puml"
     click.secho(f"Created a new directory at {output_path}", fg="green")
     all_ebd_keys = get_all_ebd_keys(input_path)
     error_sources: dict[str, list[str]] = {}
-    # one discovery entry per successfully-scraped EBD; written out (as index.json / pruefi_to_key.json)
+    # one discovery entry per successfully-scraped EBD; written out (as index.json / pruefi_to_key(s).json)
     # after the loop, but only when JSON export is requested -- these artifacts describe/point to the
     # <ebd_code>.json files, so they are meaningless without them. Lets AI/programmatic consumers map a
     # natural-language question or Prüfidentifikator -> ebd_code -> file without crawling the directory.
@@ -507,22 +517,24 @@ def _main(input_path: Path, output_path: Path, export_types: list[Literal["puml"
         # sorted by ebd_code, for natural-language -> key resolution.
         index = EbdIndex(sorted(index_entries, key=lambda entry: entry.ebd_code))
         _write_json_text(output_path / "index.json", index.model_dump_json(indent=2))
-        # pruefi_to_key.json: the primary lookup, since users quote Prüfidentifikatoren from AHBs/EDIFACT.
-        # A Prüfidentifikator should map to exactly one EBD; if the AHB data ever links one to several,
-        # keep the first (lowest ebd_code, since sorted) and warn instead of silently overwriting.
-        pruefi_to_key: dict[str, str] = {}
-        collisions: dict[str, list[str]] = {}
-        for entry in index.root:
-            for pruefi in entry.pruefidentifikatoren:
-                if pruefi in pruefi_to_key and pruefi_to_key[pruefi] != entry.ebd_code:
-                    collisions.setdefault(pruefi, [pruefi_to_key[pruefi]]).append(entry.ebd_code)
-                    continue
-                pruefi_to_key[pruefi] = entry.ebd_code
-        if collisions:
-            click.secho(f"⚠️ Prüfidentifikator(en) mapped to multiple EBDs (kept first): {collisions}", fg="yellow")
+        # The Prüfidentifikator lookups, since users quote Prüfidentifikatoren from AHBs/EDIFACT.
+        # A Prüfidentifikator often belongs to several EBDs (FV2610: 55003 -> E_0622, E_0623, E_0624):
+        # pruefi_to_keys.json lists all of them, pruefi_to_key.json (older, kept for existing consumers) only the
+        # first (lowest ebd_code).
+        pruefi_to_keys = _pruefi_to_keys(index)
+        ambiguous = {pruefi: ebd_codes for pruefi, ebd_codes in pruefi_to_keys.items() if len(ebd_codes) > 1}
+        if ambiguous:
+            click.secho(
+                f"⚠️ {len(ambiguous)} Prüfidentifikator(en) belong to multiple EBDs "
+                f"(pruefi_to_key.json keeps only the first, pruefi_to_keys.json lists all): {ambiguous}",
+                fg="yellow",
+            )
+        _write_json_text(output_path / "pruefi_to_keys.json", PruefiToKeys(pruefi_to_keys).model_dump_json(indent=2))
         _write_json_text(
             output_path / "pruefi_to_key.json",
-            PruefiToKey(dict(sorted(pruefi_to_key.items()))).model_dump_json(indent=2),
+            PruefiToKey({pruefi: ebd_codes[0] for pruefi, ebd_codes in pruefi_to_keys.items()}).model_dump_json(
+                indent=2
+            ),
         )
         # ebd.schema.json: the JSON Schema of the <ebd_code>.json files, so consumers can reason over them.
         schema_text = json.dumps(EbdTable.model_json_schema(), indent=2, sort_keys=True)
@@ -538,7 +550,8 @@ def _main(input_path: Path, output_path: Path, export_types: list[Literal["puml"
         _write_json_text(output_path / "export_report.schema.json", _export_report_schema_text())
         click.secho(
             f"💾 Wrote index.json ({len(index.root)} EBDs), "
-            f"pruefi_to_key.json ({len(pruefi_to_key)} Prüfis), ebd.schema.json, ebd_outcomes.schema.json, "
+            f"pruefi_to_key.json and pruefi_to_keys.json ({len(pruefi_to_keys)} Prüfis), "
+            "ebd.schema.json, ebd_outcomes.schema.json, "
             f"export_report.json ({len(export_report.issues)} issues) and export_report.schema.json",
             fg="green",
         )

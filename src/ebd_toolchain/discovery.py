@@ -28,7 +28,14 @@ class EbdIndex(RootModel[list[EbdIndexEntry]]):
 
 
 class PruefiToKey(RootModel[dict[str, str]]):
-    """``pruefi_to_key.json``: Prüfidentifikator -> ``ebd_code`` (the primary lookup)"""
+    """
+    ``pruefi_to_key.json``: Prüfidentifikator -> one ``ebd_code`` (the lowest, if several EBDs use the
+    Prüfidentifikator). Kept for existing consumers; ``pruefi_to_keys.json`` is the complete lookup.
+    """
+
+
+class PruefiToKeys(RootModel[dict[str, list[str]]]):
+    """``pruefi_to_keys.json``: Prüfidentifikator -> the ``ebd_code`` of every EBD that uses it, sorted"""
 
 
 EbdExportStage = Literal["scraping", "graph_conversion", "svg_export", "puml_export", "outcomes_export"]
