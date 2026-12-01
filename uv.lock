@@ -661,7 +661,7 @@ requires-dist = [
     { name = "fundamend", extras = ["sqlmodels"], specifier = ">=0.37.0" },
     { name = "py7zr" },
     { name = "pydantic-settings" },
-    { name = "rebdhuhn", specifier = ">=1.4.0" },
+    { name = "rebdhuhn", specifier = ">=1.4.1" },
 ]
 
 [package.metadata.requires-dev]
@@ -1787,7 +1787,7 @@ wheels = [
 
 [[package]]
 name = "rebdhuhn"
-version = "1.4.0"
+version = "1.4.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "efoli" },
@@ -1797,9 +1797,9 @@ dependencies = [
     { name = "requests" },
     { name = "svgutils" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b1/fc/0bd8dac461e5a42ae87a7caa4ca9d62e7fab1c33c9b8a292454dc2887658/rebdhuhn-1.4.0.tar.gz", hash = "sha256:86970183d85eb2130e43279301b00c578da8382624a04b60dd1549166e4a023c", size = 182432, upload-time = "2026-11-23T18:39:53.984Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0c/5d/fa6f2621cbd119503e5a09779b6501b9ae252daf7ec93a04663ac7d4d746/rebdhuhn-1.4.1.tar.gz", hash = "sha256:275302738248b87a97507d3abcb997b460d4e6a179b3ce22bf9a2dc45c66dfd7", size = 182632, upload-time = "2026-12-01T22:09:36.974Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4b/8b/12934f55d9e144d0e3a13e0522bd28eb04ac4c5896d9b2dcad67ae26e25f/rebdhuhn-1.4.0-py3-none-any.whl", hash = "sha256:03aa7273d385b9923c82c8fd2bd099447537c1abebfe835fcb0fb3bf63d6d040", size = 70185, upload-time = "2026-11-23T18:39:53.104Z" },
+    { url = "https://files.pythonhosted.org/packages/eb/8a/af4519fab8a1a7ab7ef790483650e889d19e50da9f27877107cb396cd925/rebdhuhn-1.4.1-py3-none-any.whl", hash = "sha256:6cb9109e68b4144465cac40323f94e4103fc86f46cb1cb6c8d7c37c1c7c88571", size = 70419, upload-time = "2026-12-01T22:09:35.683Z" },
 ]
 
 [[package]]
