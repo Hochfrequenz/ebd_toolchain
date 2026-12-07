@@ -657,11 +657,11 @@ type-check = [
 [package.metadata]
 requires-dist = [
     { name = "click" },
-    { name = "ebdamame", specifier = ">=1.0.1" },
+    { name = "ebdamame", specifier = ">=1.1.1" },
     { name = "fundamend", extras = ["sqlmodels"], specifier = ">=0.37.0" },
     { name = "py7zr" },
     { name = "pydantic-settings" },
-    { name = "rebdhuhn", specifier = ">=1.4.1" },
+    { name = "rebdhuhn", specifier = ">=1.5.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -692,7 +692,7 @@ type-check = [
 
 [[package]]
 name = "ebdamame"
-version = "1.0.2"
+version = "1.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -701,9 +701,9 @@ dependencies = [
     { name = "python-docx" },
     { name = "rebdhuhn" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/09/f8/0c2225f8c1ca3ffeb52348cefe51eeaddb87849679c341f28101bd248554/ebdamame-1.0.2.tar.gz", hash = "sha256:c56bd027fcc260fc75d870c4b8578f44901f7e3da5ca0ca829eeb0e15d2a0374", size = 115430, upload-time = "2026-10-26T22:36:46.477Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bd/19/eb82dc046bee36c18bd8c7bec8b70d22f8be2cdfcfc052d0694a62d2a007/ebdamame-1.1.1.tar.gz", hash = "sha256:c7e73c901a9a148bb9c149bdfb0f5c41ce3dda04688759e09cd3664ca535d675", size = 127260, upload-time = "2026-12-07T12:54:51.398Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c7/38/1704a1930f4ef4352ec2581181b6cb5af035dade2a80414aa76171045bf7/ebdamame-1.0.2-py3-none-any.whl", hash = "sha256:d5997c57ec6a7706e768eef440add1bafa40920186fcffd0db4e288366ad3919", size = 30527, upload-time = "2026-10-26T22:36:45.375Z" },
+    { url = "https://files.pythonhosted.org/packages/6f/ce/3391f5e93537d6bed5b9b0c4d8c23f346a695312b5faab3f78d678d41c4a/ebdamame-1.1.1-py3-none-any.whl", hash = "sha256:e689cfcbb1e143ef306c21581d9a4e83917cf4cf078ba08e1898363ee6a5d75a", size = 32595, upload-time = "2026-12-07T12:54:50.583Z" },
 ]
 
 [[package]]
@@ -1787,7 +1787,7 @@ wheels = [
 
 [[package]]
 name = "rebdhuhn"
-version = "1.4.1"
+version = "1.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "efoli" },
@@ -1797,9 +1797,9 @@ dependencies = [
     { name = "requests" },
     { name = "svgutils" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/0c/5d/fa6f2621cbd119503e5a09779b6501b9ae252daf7ec93a04663ac7d4d746/rebdhuhn-1.4.1.tar.gz", hash = "sha256:275302738248b87a97507d3abcb997b460d4e6a179b3ce22bf9a2dc45c66dfd7", size = 182632, upload-time = "2026-12-01T22:09:36.974Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e9/b9/20a8f6b27afeff6884de05affbc7246bc03f5d91ec257271300facad951a/rebdhuhn-1.5.0.tar.gz", hash = "sha256:5aaa11ab48adb5dd535b80f6f6833bc16c1354eca1389af1eb96f3841c6274eb", size = 182783, upload-time = "2026-12-07T11:42:52.518Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/eb/8a/af4519fab8a1a7ab7ef790483650e889d19e50da9f27877107cb396cd925/rebdhuhn-1.4.1-py3-none-any.whl", hash = "sha256:6cb9109e68b4144465cac40323f94e4103fc86f46cb1cb6c8d7c37c1c7c88571", size = 70419, upload-time = "2026-12-01T22:09:35.683Z" },
+    { url = "https://files.pythonhosted.org/packages/6b/e0/b30c89cf73cf234626fa56240e3225fb02bdf991bada1b67bd9f3feb906a/rebdhuhn-1.5.0-py3-none-any.whl", hash = "sha256:9a6c1856ef616a790566f9070abfd417f8ff5598e6e4ef44659e3c23d21f8568", size = 70550, upload-time = "2026-12-07T11:42:51.433Z" },
 ]
 
 [[package]]

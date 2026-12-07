@@ -38,7 +38,7 @@ class PruefiToKeys(RootModel[dict[str, list[str]]]):
     """``pruefi_to_keys.json``: Prüfidentifikator -> the ``ebd_code`` of every EBD that uses it, sorted"""
 
 
-EbdExportStage = Literal["scraping", "graph_conversion", "svg_export", "puml_export", "outcomes_export"]
+EbdExportStage = Literal["scraping", "explanation", "graph_conversion", "svg_export", "puml_export", "outcomes_export"]
 EbdExportSeverity = Literal["error", "warning"]
 
 

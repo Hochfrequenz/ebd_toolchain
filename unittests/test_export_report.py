@@ -429,3 +429,29 @@ def test_nothing_is_recorded_without_json(patched_scraping: Path, monkeypatch: M
     _main(Path("unused.docx"), patched_scraping, export_types)
     assert not recorded
     assert '"[ERROR:svg_export] ValueError"' in capsys.readouterr().out  # the printed summary still works
+
+
+def test_explanation_is_written_to_json(patched_scraping: Path) -> None:
+    _main(Path("unused.docx"), patched_scraping, _JSON_AND_DOT)
+    for key in (WITH_TABLE, WITHOUT_TABLE):
+        data = json.loads((patched_scraping / f"{key}.json").read_text(encoding="utf-8"))
+        assert data["metadata"]["explanation"] == f"Begleittext {key}"
+
+
+def test_failing_explanation_is_a_warning_and_json_is_still_written(
+    patched_scraping: Path, monkeypatch: MonkeyPatch
+) -> None:
+    def _boom(docx_file_path: Path, ebd_key: str) -> str | None:
+        raise RuntimeError("kaputt")
+
+    monkeypatch.setattr(ebd_toolchain.main, "get_ebd_explanation", _boom)
+    _main(Path("unused.docx"), patched_scraping, _JSON_AND_DOT)
+    data = json.loads((patched_scraping / f"{WITH_TABLE}.json").read_text(encoding="utf-8"))
+    assert data["metadata"]["explanation"] is None
+    assert len(data["rows"]) == 2
+    issues = _read_report(patched_scraping).issues
+    assert [(i.ebd_code, i.stage, i.severity, i.error_type) for i in issues] == [
+        (WITH_TABLE, "explanation", "warning", "RuntimeError"),
+        (WITHOUT_TABLE, "explanation", "warning", "RuntimeError"),
+    ]
+    assert all(i.missing_files == [] for i in issues)

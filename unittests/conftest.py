@@ -49,6 +49,9 @@ def _patched_scraping(monkeypatch: MonkeyPatch, tmp_path: Path) -> Path:
 
     monkeypatch.setattr(ebd_toolchain.main, "get_ebd_docx_tables", _get_tables)
     monkeypatch.setattr(ebd_toolchain.main, "DocxTableConverter", _FakeConverter)
+    monkeypatch.setattr(
+        ebd_toolchain.main, "get_ebd_explanation", lambda docx_file_path, ebd_key: f"Begleittext {ebd_key}"
+    )
     return tmp_path / "out"
 
 
