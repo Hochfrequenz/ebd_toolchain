@@ -20,8 +20,8 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "ebdamame>=1.0.1",
-    "rebdhuhn>=1.4.1",
+    "ebdamame>=1.1.1",
+    "rebdhuhn>=1.5.0",
     "click",
     "pydantic-settings",
     "fundamend[sqlmodels]>=0.37.0",
