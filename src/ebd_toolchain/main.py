@@ -44,6 +44,7 @@ from ebdamame import (
     TableNotFoundError,
     get_all_ebd_keys,
     get_ebd_docx_tables,
+    get_ebd_explanation,
 )
 from ebdamame.docxtableconverter import DocxTableConverter
 from pydantic import Field, field_validator
@@ -83,12 +84,14 @@ class ErrorCategory(Enum):
     # Warnings (non-critical - only affect secondary outputs)
     PUML_EXPORT = "WARNING:puml_export"
     OUTCOMES_EXPORT = "WARNING:outcomes_export"
+    EXPLANATION = "WARNING:explanation"
 
 
 # How an ErrorCategory shows up in export_report.json. The order of this mapping is the order in which the stages run
 # and also the order of the issues of one EBD in the report. Every ErrorCategory must be listed (there is a test).
 _ISSUE_CLASSIFICATION: dict[ErrorCategory, tuple[EbdExportStage, EbdExportSeverity]] = {
     ErrorCategory.SCRAPING: ("scraping", "error"),
+    ErrorCategory.EXPLANATION: ("explanation", "warning"),
     ErrorCategory.GRAPH_CONVERSION: ("graph_conversion", "error"),
     ErrorCategory.OUTCOMES_EXPORT: ("outcomes_export", "warning"),
     ErrorCategory.PUML_EXPORT: ("puml_export", "warning"),
@@ -442,6 +445,10 @@ def _main(input_path: Path, output_path: Path, export_types: list[Literal["puml"
         except Exception as scraping_error:  # pylint:disable=broad-except
             handle_known_error(scraping_error, ebd_key, ErrorCategory.SCRAPING, ebd_name)
             continue
+        try:  # a failing explanation must never fail or alter the table conversion
+            ebd_table.metadata.explanation = get_ebd_explanation(docx_file_path=input_path, ebd_key=ebd_key)
+        except Exception as explanation_error:  # pylint:disable=broad-exception-caught
+            handle_known_error(explanation_error, ebd_key, ErrorCategory.EXPLANATION, ebd_name)
         _md = ebd_table.metadata
         index_entries.append(
             EbdIndexEntry(
