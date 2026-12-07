@@ -47,6 +47,9 @@ where `-i`, `-o` and `-t` denote the input directory path, the output directory 
 
 Next to the per-EBD files, the `json` export type also writes:
 
+- `index.json`: the catalog of all EBDs of the format version (code, name, chapter, section, role, Prüfidentifikatoren).
+- `pruefi_to_keys.json`: Prüfidentifikator → the codes of all EBDs that use it (a Prüfidentifikator often belongs to
+  several EBDs). `pruefi_to_key.json` is the older lookup with only one EBD (the lowest code) per Prüfidentifikator.
 - `<EBD>.outcomes.json`: answers "which checks does a result code imply?" for the EBD (and which result codes remain
   reachable after each decision), as computed by `explain_outcomes` of [rebdhuhn](https://github.com/Hochfrequenz/rebdhuhn#explain-the-outcomes-which-checks-lead-to-a-result-code).
   EBDs without a table have no such file.

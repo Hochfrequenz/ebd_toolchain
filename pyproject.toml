@@ -21,7 +21,7 @@ classifiers = [
 ]
 dependencies = [
     "ebdamame>=1.0.1",
-    "rebdhuhn>=1.4.0",
+    "rebdhuhn>=1.4.1",
     "click",
     "pydantic-settings",
     "fundamend[sqlmodels]>=0.37.0",
@@ -33,12 +33,12 @@ dynamic = ["readme", "version"]
 [dependency-groups]
 tests = ["pytest==9.2.0"]
 linting = [
-    "ruff==0.17.5",
+    "ruff==0.17.6",
     {include-group = "tests"},
 ]
 type_check = ["mypy==2.4.1", "types-requests", {include-group = "tests"}]
 spell_check = ["codespell==2.4.3"]
-coverage = ["coverage==7.17.3", {include-group = "tests"}]
+coverage = ["coverage==7.18.0", {include-group = "tests"}]
 dev = [
     {include-group = "tests"},
     {include-group = "linting"},
