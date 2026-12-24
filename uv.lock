@@ -1787,7 +1787,7 @@ wheels = [
 
 [[package]]
 name = "rebdhuhn"
-version = "1.5.0"
+version = "1.5.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "efoli" },
@@ -1797,9 +1797,9 @@ dependencies = [
     { name = "requests" },
     { name = "svgutils" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e9/b9/20a8f6b27afeff6884de05affbc7246bc03f5d91ec257271300facad951a/rebdhuhn-1.5.0.tar.gz", hash = "sha256:5aaa11ab48adb5dd535b80f6f6833bc16c1354eca1389af1eb96f3841c6274eb", size = 182783, upload-time = "2026-12-07T11:42:52.518Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/30/27/ed8d235581e5cd2ef93d585808ebfbe536588619938bf2b34b65ca4c64f9/rebdhuhn-1.5.1.tar.gz", hash = "sha256:72eee5c70ede6837edd43f4d87bc8ad2b0a705a894d728406654bd9867edcaa8", size = 182785, upload-time = "2026-12-16T10:58:09.604Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6b/e0/b30c89cf73cf234626fa56240e3225fb02bdf991bada1b67bd9f3feb906a/rebdhuhn-1.5.0-py3-none-any.whl", hash = "sha256:9a6c1856ef616a790566f9070abfd417f8ff5598e6e4ef44659e3c23d21f8568", size = 70550, upload-time = "2026-12-07T11:42:51.433Z" },
+    { url = "https://files.pythonhosted.org/packages/4a/b6/d737c6ed42b1bb011f2c683d60fc266643d16a9a23d673e1106aec4aefea/rebdhuhn-1.5.1-py3-none-any.whl", hash = "sha256:e6d9ed72b9a55960cee198e8bd3911beeabf8184dd67f099dd93da3756f1f549", size = 70551, upload-time = "2026-12-16T10:58:08.675Z" },
 ]
 
 [[package]]
